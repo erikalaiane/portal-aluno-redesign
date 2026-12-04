@@ -1,5 +1,7 @@
 import StatusPill from '../components/StatusPill'
 import { aluno, disciplinas } from '../data/boletim'
+import Info from '../components/Info'
+import Stat from '../components/Stat'
 
 const fmt = (n) => (n == null ? '—' : n.toFixed(1).replace('.', ','))
 
@@ -9,23 +11,6 @@ const mediaParcial = comNota.length
   : null
 const totalFaltas = disciplinas.reduce((soma, d) => soma + (d.faltas ?? 0), 0)
 
-function Info({ label, value }) {
-  return (
-    <div>
-      <p className="text-xs font-semibold uppercase tracking-wider text-muted">{label}</p>
-      <p className="mt-1 text-sm font-semibold">{value}</p>
-    </div>
-  )
-}
-
-function Stat({ label, value }) {
-  return (
-    <div className="rounded-2xl border border-line bg-white p-5">
-      <p className="text-sm text-muted">{label}</p>
-      <p className="mt-1 text-3xl font-bold">{value}</p>
-    </div>
-  )
-}
 
 function Resultado({ valor }) {
   if (valor === 'Aprovado') return <StatusPill tone="ok">Aprovado</StatusPill>
