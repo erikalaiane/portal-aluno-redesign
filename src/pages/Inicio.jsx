@@ -22,15 +22,15 @@ const atalhos = [
   { label: 'Boletim', to: '/boletim', icon: FileText },
   { label: 'Financeiro', to: '/financeiro', icon: Wallet },
   { label: 'Frequência', to: '/frequencia', icon: CalendarCheck },
-  { label: 'Grade', icon: CalendarDays },
+  { label: 'Grade', to: '/grade', icon: CalendarDays },
 ]
 
 const servicos = [
-  { titulo: 'Carteirinha de estudante', descricao: 'Documento digital e validação', icon: QrCode },
-  { titulo: 'Central de Negociação', descricao: 'Parcelar ou renegociar débitos', icon: Handshake },
-  { titulo: 'Histórico escolar', descricao: 'Disciplinas cursadas e CR', icon: GraduationCap },
-  { titulo: 'Segunda chamada de AV', descricao: 'Solicitar nova data de avaliação', icon: CalendarClock },
-  { titulo: 'Horas PAC', descricao: 'Enviar comprovante de atividade complementar', icon: Timer },
+  { titulo: 'Carteirinha de estudante', descricao: 'Documento digital e validação', icon: QrCode, to: '/carteirinha' },
+  { titulo: 'Central de Negociação', descricao: 'Parcelar ou renegociar débitos', icon: Handshake, to: '/negociacao' },
+  { titulo: 'Histórico escolar', descricao: 'Disciplinas cursadas e CR', icon: GraduationCap, to: '/historico' },
+  { titulo: 'Segunda chamada de AV', descricao: 'Solicitar nova data de avaliação', icon: CalendarClock, to: '/segunda-chamada' },
+  { titulo: 'Horas PAC', descricao: 'Enviar comprovante de atividade complementar', icon: Timer, to: '/horas-pac' },
 ]
 
 const comNota = disciplinas.filter((d) => d.media != null)
@@ -147,21 +147,21 @@ export default function Inicio() {
       <section>
         <h2 className={`${label} mb-3`}>Serviços</h2>
         <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
-          {servicos.map(({ titulo, descricao, icon }) => (
+          {servicos.map(({ titulo, descricao, icon, to }) => (
             <li key={titulo}>
-              <button
-                type="button"
-                className="flex w-full items-center gap-4 p-4 text-left transition hover:bg-brand-50/40"
-              >
+                <Link
+                to={to}
+                className="flex w-full items-center gap-4 p-4 transition hover:bg-brand-50/40"
+                >
                 <Tile icon={icon} />
                 <span className="min-w-0 flex-1">
-                  <span className="block font-semibold">{titulo}</span>
-                  <span className="block text-sm text-muted">{descricao}</span>
+                    <span className="block font-semibold">{titulo}</span>
+                    <span className="block text-sm text-muted">{descricao}</span>
                 </span>
                 <ChevronRight size={20} className="shrink-0 text-muted" />
-              </button>
+                </Link>
             </li>
-          ))}
+            ))}
         </ul>
       </section>
     </div>
