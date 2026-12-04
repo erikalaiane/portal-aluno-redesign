@@ -4,9 +4,10 @@ Redesign de interface para um portal acadêmico, desenvolvido como projeto de es
 
 <div align="center">
 
-[![React](https://img.shields.io/badge/REACT-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](LINK)
-[![JavaScript](https://img.shields.io/badge/JAVASCRIPT-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](LINK)
-[![Vite](https://img.shields.io/badge/VITE-646CFF?style=for-the-badge&logo=vite&logoColor=white)](LINK)
+![React](https://img.shields.io/badge/REACT-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![JavaScript](https://img.shields.io/badge/JAVASCRIPT-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Tailwind CSS](https://img.shields.io/badge/TAILWIND_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Vite](https://img.shields.io/badge/VITE-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 
 **Uma nova experiência para a vida acadêmica.**
 
@@ -14,11 +15,8 @@ Redesign de interface para um portal acadêmico, desenvolvido como projeto de es
 
 <br />
 
-<img
-  src="./public/preview.png"
-  alt="Prévia do redesign do Portal do Aluno"
-  width="100%"
-/>
+<img src="./public/preview.png" alt="Prévia do redesign do Portal do Aluno" width="100%" />
+
 <br />
 
 > Projeto independente e conceitual, desenvolvido para fins educacionais e de portfólio. Não possui vínculo oficial com a instituição de ensino.
@@ -68,6 +66,7 @@ O projeto reúne diferentes áreas da experiência acadêmica:
 - Organização das páginas por funcionalidade.
 - Utilização de componentes reutilizáveis para elementos recorrentes da interface.
 - Estruturação de estilos e funções auxiliares em diretórios específicos.
+- Personalização do tema com Tailwind CSS 4, utilizando tokens de cores e tipografia definidos diretamente no CSS.
 
 ---
 
@@ -90,12 +89,21 @@ A interface utiliza componentes reutilizáveis para organizar diferentes element
 
 ## 🛠️ Tecnologias Utilizadas
 
-| Tecnologia | Utilização |
-|---|---|
-| React | Construção da interface por componentes |
-| JavaScript | Lógica e interatividade |
-| Vite | Ambiente de desenvolvimento e build |
-| [Adicionar tecnologia] | [Descrever utilização] |
+| Tecnologia | Versão | Utilização |
+|---|---|---|
+| React | 19.3.1 | Construção da interface por componentes |
+| JavaScript | ES Modules | Lógica e interatividade |
+| Tailwind CSS | 4.3.5 | Estilização e design system |
+| Vite | 8.4.0 | Ambiente de desenvolvimento e build |
+| React Router DOM | 7.18.7 | Gerenciamento de rotas e navegação |
+| Lucide React | 1.87.0 | Biblioteca de ícones |
+| ESLint | 10.15.0 | Análise estática e qualidade do código |
+
+### Configuração de Estilos
+
+O projeto utiliza Tailwind CSS 4 integrado ao Vite por meio do plugin `@tailwindcss/vite`.
+
+A personalização do tema é realizada diretamente no arquivo `index.css`, utilizando a diretiva `@theme` para definir cores, tipografia e tokens visuais da interface.
 
 ---
 
@@ -104,8 +112,8 @@ A interface utiliza componentes reutilizáveis para organizar diferentes element
 ```text
 portal-aluno-redesign/
 ├── public/
-├── docs/
 │   └── preview.png
+│
 ├── src/
 │   ├── components/
 │   │   ├── Header.jsx
@@ -144,6 +152,7 @@ portal-aluno-redesign/
 │       ├── estilos.js
 │       └── format.js
 │
+├── index.html
 ├── package.json
 └── README.md
 ```
@@ -185,10 +194,13 @@ npm run dev
 
 5. Acesse o endereço indicado no terminal.
 
-### Build de produção
+### Scripts Disponíveis
 
 ```bash
-npm run build
+npm run dev      # Inicia o servidor de desenvolvimento
+npm run build    # Gera a versão de produção
+npm run preview  # Visualiza a build de produção
+npm run lint     # Analisa o código com ESLint
 ```
 
 ---
@@ -222,7 +234,7 @@ Interessada em desenvolvimento Front-End, UI/UX Design e criação de interfaces
 
 Desenvolvido com dedicação por Érika Laiane 🎨
 
-**#ReactJS** | **#FrontEnd** | **#UIDesign** | **#Redesign**
+**#ReactJS** | **#TailwindCSS** | **#FrontEnd** | **#UIDesign** | **#Redesign**
 
 [⬆ Voltar ao topo](#-portal-do-aluno--redesign-conceitual)
 
