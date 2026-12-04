@@ -14,9 +14,9 @@ const items = [
   { label: 'Boletim', to: '/boletim', icon: FileText },
   { label: 'Financeiro', to: '/financeiro', icon: Wallet },
   { label: 'Frequência', to: '/frequencia', icon: CalendarCheck },
-  { label: 'Situação curricular', icon: GraduationCap },
-  { label: 'Horas PAC', icon: Timer },
-  { label: 'Turma', icon: Users },
+  { label: 'Situação curricular', to: '/situacao-curricular', icon: GraduationCap },
+  { label: 'Horas PAC', to: '/horas-pac', icon: Timer },
+  { label: 'Turma', to: '/turma', icon: Users },
 ]
 
 const base = 'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium'
