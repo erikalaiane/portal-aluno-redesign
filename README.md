@@ -20,6 +20,8 @@ Redesign de interface para um portal acadêmico, desenvolvido como projeto de es
 <br />
 
 > Projeto independente e conceitual, desenvolvido para fins educacionais e de portfólio. Não possui vínculo oficial com a instituição de ensino. Todos os dados exibidos (nomes, matrícula, notas, valores e professores) são fictícios.
+>
+> 🖥️ **Versão atual:** esta entrega contempla apenas a interface para **desktop**. A versão mobile ainda não foi desenvolvida.
 
 </div>
 
@@ -74,7 +76,13 @@ O projeto reúne diferentes áreas da experiência acadêmica:
 - Utilização de componentes reutilizáveis para elementos recorrentes da interface.
 - Estruturação de estilos e funções auxiliares em diretórios específicos.
 - Personalização do tema com Tailwind CSS 4, utilizando tokens de cores e tipografia definidos diretamente no CSS.
-- Layout pensado primeiro para desktop; a navegação para telas pequenas é um dos próximos passos.
+- Interface desenvolvida exclusivamente para desktop nesta versão.
+
+---
+
+## 🗺️ Próximos Passos
+
+- Adaptar a interface para dispositivos móveis, com barra de navegação inferior inspirada no aplicativo da instituição.
 
 ---
 
