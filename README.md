@@ -19,7 +19,7 @@ Redesign de interface para um portal acadêmico, desenvolvido como projeto de es
 
 <br />
 
-> Projeto independente e conceitual, desenvolvido para fins educacionais e de portfólio. Não possui vínculo oficial com a instituição de ensino.
+> Projeto independente e conceitual, desenvolvido para fins educacionais e de portfólio. Não possui vínculo oficial com a instituição de ensino. Todos os dados exibidos (nomes, matrícula, notas, valores e professores) são fictícios.
 
 </div>
 
@@ -31,11 +31,17 @@ O **Portal do Aluno — Redesign Conceitual** propõe uma nova abordagem visual 
 
 O projeto busca tornar o acesso às informações acadêmicas mais intuitivo, organizado e agradável, reunindo diferentes serviços em uma interface consistente.
 
-O desenvolvimento foi pensado a partir de três pilares:
+### 📱 Baseado no aplicativo da UniCarioca
+
+O ponto de partida foi o portal web da UniCarioca, de visual datado e difícil de navegar. Já o **aplicativo da instituição** serviu de referência visual: a identidade (vermelho/bordô, fundo cinza claro, cards com cantos arredondados, ícones em blocos rosados e status em pílulas coloridas) foi mantida e adaptada para uma versão desktop do portal.
+
+> A marca e a logo da UniCarioca pertencem à instituição e são usadas aqui apenas para fins educacionais.
+
+### Pilares do desenvolvimento
 
 - **Usabilidade:** facilitar o acesso às informações e funcionalidades do portal.
 - **Organização:** estruturar conteúdos acadêmicos em páginas e componentes bem definidos.
-- **Design:** criar uma interface moderna, visualmente consistente e responsiva.
+- **Design:** criar uma interface moderna e visualmente consistente, fiel à identidade do aplicativo da instituição.
 
 ---
 
@@ -43,30 +49,32 @@ O desenvolvimento foi pensado a partir de três pilares:
 
 O projeto reúne diferentes áreas da experiência acadêmica:
 
-- **Início:** painel principal com informações e resumos da vida acadêmica.
-- **Boletim:** visualização de notas e resultados das disciplinas.
-- **Financeiro:** informações sobre pagamentos e situação financeira.
-- **Frequência:** acompanhamento da frequência nas disciplinas.
-- **Carteirinha:** apresentação da identificação acadêmica.
-- **Grade:** visualização da grade curricular.
-- **Histórico:** consulta ao histórico acadêmico.
-- **Horas PAC:** acompanhamento das horas de atividades complementares.
-- **Negociação:** área relacionada a negociações financeiras.
-- **Segunda Chamada:** informações sobre solicitações de segunda chamada.
-- **Situação Curricular:** acompanhamento da situação do currículo.
-- **Turma:** informações relacionadas às turmas.
+- **Início:** painel principal com resumo do boletim e do financeiro, atalhos e serviços.
+- **Boletim:** notas, faltas e resultado de cada disciplina do período.
+- **Financeiro:** total em aberto, filtro de parcelas e cópia do código do boleto.
+- **Frequência:** presença por disciplina, com marcação da presença mínima exigida.
+- **Situação Curricular:** progresso do curso e disciplinas de cada período.
+- **Horas PAC:** acompanhamento das horas complementares e envio de novas atividades.
+- **Turma:** dados da turma, disciplinas e professores.
+- **Grade:** grade semanal de aulas, com destaque para o dia atual.
+- **Carteirinha:** carteirinha digital de estudante.
+- **Histórico:** disciplinas cursadas, notas por período e coeficiente de rendimento (CR).
+- **Negociação:** simulador de parcelamento de débitos em aberto.
+- **Segunda Chamada:** formulário de solicitação de segunda chamada de AV.
 
 ---
 
 ## 🎨 Decisões de Design e Desenvolvimento
 
 - Interface organizada para facilitar a localização das informações acadêmicas.
+- Identidade visual alinhada ao aplicativo da instituição, com tokens de cor e tipografia centralizados.
 - Componentização para evitar repetição de código e manter a consistência visual.
 - Separação dos dados em arquivos próprios, facilitando a manutenção e atualização das informações.
 - Organização das páginas por funcionalidade.
 - Utilização de componentes reutilizáveis para elementos recorrentes da interface.
 - Estruturação de estilos e funções auxiliares em diretórios específicos.
 - Personalização do tema com Tailwind CSS 4, utilizando tokens de cores e tipografia definidos diretamente no CSS.
+- Layout pensado primeiro para desktop; a navegação para telas pequenas é um dos próximos passos.
 
 ---
 
@@ -94,10 +102,12 @@ A interface utiliza componentes reutilizáveis para organizar diferentes element
 | React | 19.3.1 | Construção da interface por componentes |
 | JavaScript | ES Modules | Lógica e interatividade |
 | Tailwind CSS | 4.3.5 | Estilização e design system |
-| Vite | 8.4.0 | Ambiente de desenvolvimento e build |
+| Vite | 8.4.1 | Ambiente de desenvolvimento e build |
 | React Router DOM | 7.18.7 | Gerenciamento de rotas e navegação |
 | Lucide React | 1.87.0 | Biblioteca de ícones |
-| ESLint | 10.15.0 | Análise estática e qualidade do código |
+| ESLint | 10.16.0 | Análise estática e qualidade do código |
+| Inter (Google Fonts) | — | Tipografia |
+| Vercel | — | Hospedagem da demonstração |
 
 ### Configuração de Estilos
 
@@ -112,6 +122,8 @@ A personalização do tema é realizada diretamente no arquivo `index.css`, util
 ```text
 portal-aluno-redesign/
 ├── public/
+│   ├── favicon.png
+│   ├── logo-branca-compacta.png
 │   └── preview.png
 │
 ├── src/
@@ -148,12 +160,19 @@ portal-aluno-redesign/
 │   │   ├── pac.js
 │   │   └── turma.js
 │   │
-│   └── utils/
-│       ├── estilos.js
-│       └── format.js
+│   ├── utils/
+│   │   ├── estilos.js
+│   │   └── format.js
+│   │
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
 │
+├── eslint.config.js
 ├── index.html
 ├── package.json
+├── vercel.json
+├── vite.config.js
 └── README.md
 ```
 
@@ -163,7 +182,7 @@ portal-aluno-redesign/
 
 ### Pré-requisitos
 
-- Node.js
+- Node.js 20.19 ou superior
 - npm
 
 ### Instalação
@@ -171,7 +190,7 @@ portal-aluno-redesign/
 1. Clone o repositório:
 
 ```bash
-git clone https://github.com/SEU_USUARIO/portal-aluno-redesign.git
+git clone https://github.com/erikalaiane/portal-aluno-redesign.git
 ```
 
 2. Acesse a pasta:
@@ -192,7 +211,7 @@ npm install
 npm run dev
 ```
 
-5. Acesse o endereço indicado no terminal.
+5. Acesse o endereço indicado no terminal (por padrão, `http://localhost:5173`).
 
 ### Scripts Disponíveis
 
