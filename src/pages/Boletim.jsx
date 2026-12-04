@@ -61,7 +61,7 @@ export default function Boletim() {
         </h2>
 
         <div className="overflow-x-auto p-2">
-          <table className="w-full min-w-[640px] text-left text-sm">
+          <table className="w-full min-w-160 text-left text-sm">
             <thead>
               <tr className="text-xs uppercase tracking-wide text-muted">
                 <th className="px-3 py-3 font-semibold">Disciplina</th>
