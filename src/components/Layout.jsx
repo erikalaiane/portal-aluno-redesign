@@ -6,7 +6,7 @@ export default function Layout() {
   return (
     <div className="min-h-screen">
       <Header />
-      <div className="mx-auto flex max-w-7xl gap-6 p-6">
+      <div className="mx-auto flex w-full max-w-350 gap-6 p-6"> 
         <Sidebar />
         <main className="min-w-0 flex-1">
           <Outlet />
