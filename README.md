@@ -11,7 +11,7 @@ Redesign de interface para um portal acadêmico, desenvolvido como projeto de es
 
 **Uma nova experiência para a vida acadêmica.**
 
-[![VER O PROJETO](https://img.shields.io/badge/VER_O_PROJETO-273751?style=for-the-badge&logo=vercel&logoColor=white)](LINK_DA_DEMO)
+[![VER O PROJETO](https://img.shields.io/badge/VER_O_PROJETO-273751?style=for-the-badge&logo=vercel&logoColor=white)](https://portal-aluno-redesign.vercel.app/)
 
 <br />
 
