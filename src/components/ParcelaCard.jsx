@@ -18,8 +18,8 @@ export default function ParcelaCard({ parcela }) {
   }
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-line bg-white">
-      <div className="p-5">
+    <article className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white">
+        <div className="flex-1 p-5">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <h3 className="font-bold uppercase tracking-tight">
