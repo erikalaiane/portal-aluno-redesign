@@ -3,8 +3,12 @@ import { Bell } from 'lucide-react'
 export default function Header() {
   return (
     <header className="flex h-16 items-center justify-between bg-brand-700 px-6 text-white">
-      <span className="text-lg font-bold tracking-tight">Portal do Aluno</span>
-
+      <div className="flex items-center gap-4">
+        <img src="/logo-branca.png" alt="UniCarioca" className="h-11 w-auto" />
+        <span className="hidden border-l border-white/30 pl-4 text-sm font-semibold sm:block">
+            Portal do Aluno
+        </span>
+        </div>
       <div className="flex items-center gap-4">
         <button
           aria-label="Notificações"
